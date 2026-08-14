@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kazakov Currency Capletizer — v3</title>
+  <meta name="description" content="Kazakov Currency Capletizer — universal fiat and crypto converter.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='3.0') }}">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="grid-noise"></div>
+
+  <header class="topbar">
+    <button class="language-select" id="languageSelect" type="button" aria-label="Change language">
+      <span class="globe">◎</span><span id="languageLabel">English</span><span class="lang-chevron">⌄</span>
+    </button>
+    <a class="site-title" href="/" aria-label="Kazakov Currency Capletizer">KAZAKOV CURRENCY CAPLETIZER</a>
+    <div class="status-pill"><span class="status-dot"></span><span id="statusText">LIVE RATES</span></div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow"><span></span><span data-i18n="engine">UNIVERSAL EXCHANGE ENGINE</span></div>
+      <h1 id="slogan">Move money.<br><em>Without borders.</em></h1>
+      <p class="hero-copy" data-i18n="heroCopy">Instantly convert fiat currencies and crypto assets in one clean interface.</p>
+    </section>
+
+    <section class="converter-shell" aria-label="Currency converter">
+      <div class="converter-head">
+        <div><div class="kicker" data-i18n="kicker">KCC / CONVERTER</div><h2 data-i18n="calculator">Currency Calculator</h2></div>
+        <button class="icon-btn" id="swapBtn" title="Swap currencies" aria-label="Swap currencies">
+          <svg viewBox="0 0 24 24"><path d="M7 7h12l-3-3m3 3-3 3M17 17H5l3 3m-3-3 3-3"/></svg>
+        </button>
+      </div>
+
+      <div class="converter-grid">
+        <div class="amount-panel">
+          <label for="amount" data-i18n="send">YOU SEND</label>
+          <input id="amount" type="number" inputmode="decimal" min="0" step="any" value="1" autocomplete="off">
+          <div class="field-hint" data-i18n="amountHint">Enter any amount</div>
+        </div>
+        <div class="asset-select-wrap"><button class="asset-select" id="fromSelect" type="button">
+          <span class="asset-icon" id="fromIcon"></span><span class="asset-meta"><b id="fromCode">USD</b><small id="fromName">US Dollar</small></span>
+          <svg class="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button></div>
+        <div class="equals">=</div>
+        <div class="result-panel">
+          <label data-i18n="receive">YOU RECEIVE</label><output id="result">83.81</output>
+          <div class="field-hint" id="rateLine">1 USD ≈ 83.81 RUB</div>
+        </div>
+        <div class="asset-select-wrap"><button class="asset-select" id="toSelect" type="button">
+          <span class="asset-icon" id="toIcon"></span><span class="asset-meta"><b id="toCode">RUB</b><small id="toName">Russian Ruble</small></span>
+          <svg class="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button></div>
+      </div>
+
+      <div class="converter-foot"><div class="rate-status"><span class="pulse"></span><span id="updatedText" data-i18n="loading">Fetching live rate…</span></div></div>
+    </section>
+
+    <section class="quick-grid">
+      <article class="info-card"><span class="card-number">01</span><div class="mini-icon">◈</div><h3 data-i18n="card1Title">FIAT × FIAT</h3><p data-i18n="card1Text">Global currencies with live market reference rates.</p></article>
+      <article class="info-card"><span class="card-number">02</span><div class="mini-icon">₿</div><h3 data-i18n="card2Title">CRYPTO × FIAT</h3><p data-i18n="card2Text">Bitcoin, Ethereum and thousands of searchable assets.</p></article>
+      <article class="info-card"><span class="card-number">03</span><div class="mini-icon">⟷</div><h3 data-i18n="card3Title">CRYPTO × CRYPTO</h3><p data-i18n="card3Text">Compare digital assets through a live USD bridge.</p></article>
+    </section>
+    <footer><span>KAZAKOV CURRENCY CAPLETIZER</span><span>LOCALHOST / 01</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="asset-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><span class="kicker" data-i18n="selectAsset">SELECT ASSET</span><h3 id="modalTitle">Choose currency</h3></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <div class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5"></path></svg><input id="assetSearch" data-placeholder="searchPlaceholder" placeholder="Search name, symbol or ticker…" autocomplete="off"></div>
+      <div class="type-tabs"><button class="tab active" data-type="all" data-i18n="all">ALL</button><button class="tab" data-type="fiat" data-i18n="fiat">FIAT</button><button class="tab" data-type="crypto" data-i18n="crypto">CRYPTO</button></div>
+      <div class="asset-list" id="assetList"></div>
+      <div class="modal-note" id="modalNote" data-i18n="modalNote">Fiat rates update daily. Crypto prices are live market data.</div>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='app.js', v='3.0') }}"></script>
+</body>
+</html>
